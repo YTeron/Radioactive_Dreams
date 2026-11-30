@@ -1,0 +1,8 @@
+﻿//Tabs
+itemGroup.rad_dream.tabModTab=Radioactive Dreams
+
+tile.campfire.name=Campfire
+container.campfire=Campfire
+
+//Blocks
+tile.connector_table.name=Connector

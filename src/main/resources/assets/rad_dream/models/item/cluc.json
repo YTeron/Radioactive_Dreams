@@ -1,0 +1,12 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "__comment": "Default",
+    "layer0": "examplemod:items/examplePartial"
+  },
+  "overrides": [
+    {
+      "model": "rad_dream:item/cluc.obj"
+    }
+  ]
+}

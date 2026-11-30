@@ -1,0 +1,6 @@
+﻿//Tabs
+itemGroup.rad_dream.tabModTab=Radioactive Dreams
+tile.campfire.name=Костёр
+container.campfire=Костёр
+//Blocks
+tile.connector_table.name=Соединитель

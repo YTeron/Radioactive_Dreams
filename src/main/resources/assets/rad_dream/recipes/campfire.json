@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_block"
+    },
+    "B": {
+      "item": "rad_dream:your_item/block"
+    },
+    "C": {
+      "item": "rad_dream:your_item/block"
+    }
+
+  },
+  "result": {
+    "item": "rad_dream:your_item/block"
+  }
+}

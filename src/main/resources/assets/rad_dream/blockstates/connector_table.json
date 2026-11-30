@@ -1,0 +1,13 @@
+{
+    "variants": 
+        {
+            "normal":
+            {
+                "model": "rad_dream:connector_table.obj"
+            },
+             "inventory": 
+            {
+                "model": "rad_dream:connector_table.obj"
+            }
+     }
+}
