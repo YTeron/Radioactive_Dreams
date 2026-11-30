@@ -79,21 +79,57 @@ public class ContainerCampFire extends Container {
         return this.campFire.isUsableByPlayer(p_75145_1_);
     }
 
+    @Override
     public ItemStack transferStackInSlot(EntityPlayer player, int index) {
         ItemStack ret = ItemStack.EMPTY;
         Slot slot = this.inventorySlots.get(index);
+
         if (slot != null && slot.getHasStack()) {
             ItemStack itemStack = slot.getStack();
             ret = itemStack.copy();
-            if (index == 2) {
-                if (!this.mergeItemStack(itemStack, 3, 39, true)) {
+
+            if (index == 4) {
+                // Пытаемся переместить в инвентарь игрока (слоты 3-38)
+                if (!this.mergeItemStack(itemStack, 5, 41, false)) {
                     return ItemStack.EMPTY;
                 }
-                slot.onSlotChange(itemStack, ret);
-                
+            } else if (index == 3) {
+                if (!this.mergeItemStack(itemStack, 5, 41, false)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (index < 3) {
+                if (!this.mergeItemStack(itemStack, 5, 41, false)) {
+                    return ItemStack.EMPTY;
+                }
+            }else {
+                if (TileEntityFurnace.isItemFuel(itemStack)){
+                    if (!this.mergeItemStack(itemStack, 3, 4, false))
+                    {
+                        return ItemStack.EMPTY;
+                    }
+                }else {
+                    if (!this.mergeItemStack(itemStack, 0, 2, false))
+                    {
+                        return ItemStack.EMPTY;
+                    }
+                }
             }
 
+            // Обновляем состояние слота после перемещения
+            if (itemStack.isEmpty()) {
+                slot.putStack(ItemStack.EMPTY);
+            } else {
+                slot.onSlotChanged();
+            }
+
+            // Если количество не изменилось — перемещение не удалось
+            if (itemStack.getCount() == ret.getCount()) {
+                return ItemStack.EMPTY;
+            }
+
+            slot.onTake(player, itemStack);
         }
+
         return ret;
     }
 }

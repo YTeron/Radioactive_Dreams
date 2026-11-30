@@ -38,4 +38,4 @@ public class BlockBase extends Block implements IHasModel {
     {
         return false;
     }
-}Radioactive_Dreams
+}

@@ -39,9 +39,8 @@ public class CampFireBlock extends Block implements IHasModel {
     public CampFireBlock(Material materialIn, boolean isBurning,String registryName) {
         super(materialIn);
         this.isBurning = isBurning;
-        this.setHardness(5.0f);
+        this.setHardness(4.0f);
         this.setSoundType(SoundType.STONE);
-        this.setHarvestLevel("pickaxe", 1);
         this.setRegistryName(registryName);
         this.setUnlocalizedName(registryName);
         this.setCreativeTab(Base.MOD_TAB);
